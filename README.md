@@ -4,7 +4,7 @@
 
 Pick the winning side and a game. Right and left arrows step through one player's move at a time. Home and End jump to the start and finish. Click a move to revisit it. The board rotates to the winning side by default.
 
-Cyan shows the next move. Orange shows selected lines of attack, defense or control after that move. Hide the arrows to practice prediction. The counters show moves played by each side.
+Solid arrows show the next move. Dashed arrows show selected lines of attack, defense or control after that move. Hide the arrows to practice prediction. The counters show moves played by each side.
 
 The collection includes familiar traps and constructed practice games from named openings. The exercises illustrate checkmate, including mistakes by the losing side. They are not historical records or recommendations for best play. Notes are generated from the positions with short Stockfish 17.1 searches for comparisons and additional explanations for selected traps. Engine comparisons are approximate.
 

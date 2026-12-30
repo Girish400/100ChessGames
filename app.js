@@ -1,9 +1,9 @@
 const $ = id => document.getElementById(id);
 const designs = {
- p:'M21 54Q21 47 27 44L30 36H25L27 32H30C18 15 54 15 42 32H45L47 36H42L45 44Q51 47 51 54Z',
- r:'M18 65L19 57L23 53L25 26L20 23L18 10L26 9L27 16H32V8H40V16H45L46 9L54 10L52 23L47 26L49 53L53 57L54 65ZM25 26H47M23 53H49',
- b:'M15 65Q14 55 25 53C15 41 22 28 32 18C25 6 47 6 40 18C51 29 57 42 47 53Q58 55 57 65ZM25 53H47M39 20L34 35',
- n:'M14 65Q15 54 24 53Q26 45 37 36L31 34L19 41L12 35L21 19L20 12L26 14L31 8L34 14Q62 17 54 54Q60 57 59 65ZM24 53H54M25 25L28 23M37 36L40 31',
+ p:'M17 63Q18 54 24 51Q29 45 30 39H24L23 35L30 34A10 10 0 1 1 42 34L49 35L48 39H42Q43 45 48 51Q54 54 55 63Z',
+ r:'M17 65Q17 57 21 54L23 29L20 26L17 13L26 12L27 19H32V11H40V19H45L46 12L55 13L52 26L49 29L51 54Q55 57 55 65ZM23 29Q36 27 49 29M21 54Q36 52 51 54',
+ b:'M15 65Q14 55 24 53C14 40 19 29 32 17A6 6 0 1 1 40 17L34 36L38 37L44 22Q59 39 48 53Q58 55 57 65ZM24 53Q36 51 48 53',
+ n:'M12 65Q12 55 20 53Q26 47 31 38L26 36L19 41Q15 42 9 35L17 23L22 18L21 11L28 13L34 7L37 14Q52 17 57 32Q61 45 56 54Q62 57 62 65ZM20 53Q37 51 56 54M23 25L27 22M31 38L34 33',
  q:'M16 65Q15 55 22 53L12 28C2 27 6 12 16 18Q21 21 17 26L28 36L24 17C13 15 21 2 28 9Q32 13 28 17L36 33L44 17C36 9 52 3 52 13Q52 17 48 17L44 36L55 26C48 15 67 13 65 23Q65 27 60 28L50 53Q57 55 56 65ZM22 53Q36 51 50 53',
  k:'M16 65Q15 56 21 53C-3 36 19 12 32 28V19H26V13H32V7H40V13H46V19H40V28C54 12 74 36 51 53Q57 56 56 65ZM21 53Q36 49 51 53M30 43L25 33Q33 31 33 42ZM42 43L47 33Q39 31 39 42Z'
 };
@@ -22,9 +22,14 @@ const coord=s=>[files.indexOf(s[0]),8-Number(s[1])].map(v=>(flipped?7-v:v)*100+5
 function arrow(line,main){
  const [x,y]=coord(line),[u,v]=coord(line.slice(2));
  const length=Math.hypot(u-x,v-y);
- const w=main?1:.67;
- const tip=length-10, base=tip-34*w;
- return `<path transform="translate(${x} ${y}) rotate(${Math.atan2(v-y,u-x)*180/Math.PI})" d="M15 ${-9*w}H${base}V${-24*w}L${tip} 0 ${base} ${24*w}V${9*w}H15Z" stroke="${main?'#005e6e':'#9b4c00'}" stroke-width="1.7" fill="${main?'#00d6ec':'#ffad24'}" opacity=".85"/>`;
+ const tip=length-10, base=tip-31;
+ let shaft='';
+ for(let end=base;end>12;end-=34){
+  const start=main?12:Math.max(12,end-22);
+  shaft+=`M${start} -8H${end}V8H${start}Z`;
+  if(main)break;
+ }
+ return `<path transform="translate(${x} ${y}) rotate(${Math.atan2(v-y,u-x)*180/Math.PI})" d="${shaft}M${base} -22L${tip} 0 ${base} 22Z"/>`;
 }
 function render(){
  const list=steps(), last=list[ply-1], upcoming=list[ply], done=!upcoming;

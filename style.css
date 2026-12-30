@@ -41,7 +41,8 @@ main{display:grid;grid-template-columns:1fr 400px;gap:24px}
 .cell span.file{inset:auto 6% 0 auto}
 .cell svg{position:absolute;width:95%;height:95%;filter:drop-shadow(0 1px 1px #0002)}
 #texture,#overlay{position:absolute;width:100%;height:100%;pointer-events:none}
-#texture{mix-blend-mode:multiply;opacity:.21}
+#texture{mix-blend-mode:multiply;opacity:.31}
+#overlay{fill:#ed6400;opacity:.425}
 aside{display:flex;flex-direction:column;gap:12px}
 aside section{background:var(--panel);padding:17px 20px;border-radius:14px;box-shadow:inset 0 0 0 1px #ffffff09}
 .row,footer{justify-content:space-between}
@@ -66,8 +67,8 @@ h3 strong{color:var(--blue);margin-right:9px}
 .detail b{padding-top:3px;letter-spacing:.5px;font-size:11px}
 #timing.warn{color:#ffbc78}
 .key{gap:24px;font-size:12px;color:var(--muted);border-top:1px solid #ffffff15;margin-top:14px;padding-top:11px}
-.key span:before{content:'➜';color:#21d4e4;margin-right:7px;font-size:16px}
-.key span+span:before{color:#ffb349}
+.key span:before{content:'⟶';color:#ffaf6b;margin-right:7px;font-size:18px;font-weight:bold}
+.key span+span:before{content:'⇢'}
 .moves{flex:1;display:flex;flex-direction:column}
 #history{height:0;min-height:72px;flex:1;overflow:auto;margin:10px 0 12px;scrollbar-width:thin;scrollbar-color:#625f59 transparent}
 .pair{display:grid;grid-template-columns:40px 1fr 1fr;gap:6px;align-items:center;color:#aaa7a2;padding:2px}
