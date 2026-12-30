@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>100 Chess Games · Checkmate trainer</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="games.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header>
+ <div id="logo"></div><h1>100 Chess Games</h1>
+ <button id="flip" title="Flip board" aria-label="Flip board"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 0 1 14-3l2 3m0-6v6h-6M20 14A8 8 0 0 1 6 17l-2-3m0 6v-6h6"/></svg></button>
+</header>
+<main>
+ <section class="play" aria-label="Chessboard">
+  <div class="player" id="topPlayer"></div>
+  <div id="board"></div>
+  <div class="player" id="bottomPlayer"></div>
+ </section>
+ <aside>
+  <section class="library">
+   <div class="row"><h2>Game library</h2><span id="count"></span></div>
+   <div class="tabs"><button id="white"><i></i>White wins <small>50</small></button><button id="black"><i></i>Black wins <small>50</small></button></div>
+   <div class="select"><select id="game" aria-label="Choose game"></select></div>
+  </section>
+  <section class="lesson">
+   <div class="row"><h2 id="turn"></h2><button id="hints" aria-pressed="true">Arrows</button></div>
+   <div aria-live="polite">
+    <h3 id="action"></h3>
+    <div class="detail"><b>Why</b><p id="why"></p></div>
+    <div class="detail"><b id="timing">Why now</b><p id="when"></p></div>
+   </div>
+   <div class="key"><span>Next move</span><span>Lines & threats</span></div>
+  </section>
+  <section class="moves">
+   <div class="row"><h2>Moves</h2><span id="progress"></span></div>
+   <div id="history"></div>
+   <nav>
+    <button id="start" title="Start (Home)" aria-label="Start"><svg viewBox="0 0 24 24"><path d="M5 5v14m13-13-7 6 7 6"/></svg></button>
+    <button id="prev" title="Previous move (←)" aria-label="Previous move"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+    <button id="next" title="Next move (→)" aria-label="Next move"><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    <button id="end" title="Checkmate (End)" aria-label="Checkmate"><svg viewBox="0 0 24 24"><path d="M19 5v14M6 6l7 6-7 6"/></svg></button>
+   </nav>
+  </section>
+ </aside>
+</main>
+<footer>Use ← and → to step through both sides. <span>Practice games include deliberate mistakes.</span></footer>
+</body>
+</html>
