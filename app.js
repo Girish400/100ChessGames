@@ -1,15 +1,7 @@
 const $ = id => document.getElementById(id);
-const designs = {
- p:'M17 63Q18 54 24 51Q29 45 30 39H24L23 35L30 34A10 10 0 1 1 42 34L49 35L48 39H42Q43 45 48 51Q54 54 55 63Z',
- r:'M17 65Q17 57 21 54L23 29L20 26L17 13L26 12L27 19H32V11H40V19H45L46 12L55 13L52 26L49 29L51 54Q55 57 55 65ZM23 29Q36 27 49 29M21 54Q36 52 51 54',
- b:'M15 65Q14 55 24 53C14 40 19 29 32 17A6 6 0 1 1 40 17L34 36L38 37L44 22Q59 39 48 53Q58 55 57 65ZM24 53Q36 51 48 53',
- n:'M12 65Q12 55 20 53Q26 47 31 38L26 36L19 41Q15 42 9 35L17 23L22 18L21 11L28 13L34 7L37 14Q52 17 57 32Q61 45 56 54Q62 57 62 65ZM20 53Q37 51 56 54M23 25L27 22M31 38L34 33',
- q:'M16 65Q15 55 22 53L12 28C2 27 6 12 16 18Q21 21 17 26L28 36L24 17C13 15 21 2 28 9Q32 13 28 17L36 33L44 17C36 9 52 3 52 13Q52 17 48 17L44 36L55 26C48 15 67 13 65 23Q65 27 60 28L50 53Q57 55 56 65ZM22 53Q36 51 50 53',
- k:'M16 65Q15 56 21 53C-3 36 19 12 32 28V19H26V13H32V7H40V13H46V19H40V28C54 12 74 36 51 53Q57 56 56 65ZM21 53Q36 49 51 53M30 43L25 33Q33 31 33 42ZM42 43L47 33Q39 31 39 42Z'
-};
 function piece(code) {
- const white=code===code.toUpperCase();
- return `<svg viewBox="0 0 72 72" aria-hidden="true"><path fill="${white?'#faf9f7':'#565350'}" stroke="${white?'#504c49':'#282624'}" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" fill-rule="evenodd" d="${designs[code.toLowerCase()]}"/></svg>`;
+ const side=code===code.toUpperCase()?'w':'b';
+ return `<img src="pieces/${side}${code.toLowerCase()}.png" alt="" draggable="false">`;
 }
 $('logo').innerHTML=piece('n');
 const initial='rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR';
