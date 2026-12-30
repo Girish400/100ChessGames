@@ -58,6 +58,7 @@ function render(){
  $('action').innerHTML='<strong>'+san+'</strong>'+action;
  $('why').textContent=why;
  $('when').textContent=when;
+ $('action').parentElement.scrollTop=0;
  $('timing').textContent=done?'Result':warn?'Watch out':'Why now';
  $('timing').className=warn?'warn':'';
  $('progress').textContent=ply+' / '+list.length+' steps';
@@ -72,7 +73,35 @@ function render(){
  btn?.classList.add('current');
  history.scrollTop=btn?btn.parentElement.offsetTop-history.offsetTop-history.clientHeight/2+18:0;
 }
-function go(n){ply=Math.max(0,Math.min(n,steps().length));render()}
+function glide([move,san],backward){
+ const duration=520;
+ const board=$('board');
+ function slide(from,to){
+  if(backward)[from,to]=[to,from];
+  const [x,y]=coord(from),[u,v]=coord(to);
+  const img=board.querySelector('[aria-label^="'+to+' "] img');
+  img.animate([
+   {transform:`translate(${x-u}%,${y-v}%)`,zIndex:2},
+   {transform:'translate(0,0)',zIndex:2}
+  ],{duration,easing:'cubic-bezier(.32,0,.22,1)'});
+ }
+ slide(move.slice(0,2),move.slice(2,4));
+ if(san.startsWith('O-O')){
+  const rank=move[1],long=move[2]==='c';
+  slide((long?'a':'h')+rank,(long?'d':'f')+rank);
+ }
+ // Reveal the next preview only as the moving piece settles.
+ $('overlay').animate([{opacity:0},{opacity:0,offset:.78},{opacity:.425}],duration);
+}
+function go(n){
+ const old=ply;
+ ply=Math.max(0,Math.min(n,steps().length));
+ if(old===ply)return;
+ render();
+ if(Math.abs(old-ply)===1 && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  glide(steps()[Math.min(old,ply)],ply<old);
+ }
+}
 function choose(n){
  index=n;
  $('count').textContent='Game '+(n+1)+' of 100';
@@ -83,7 +112,8 @@ function choose(n){
   b.textContent=san;b.onclick=()=>go(i+1);
   $('history').lastChild.append(b);
  });
- go(0);
+ ply=0;
+ render();
 }
 function group(black){
  $('white').setAttribute('aria-pressed',!black);

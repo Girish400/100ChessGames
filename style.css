@@ -13,7 +13,7 @@ button:disabled{opacity:.38;cursor:default}
 button:focus-visible,select:focus-visible{outline:2px solid var(--blue)}
 button svg,.select svg{width:21px;height:21px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
 main{display:grid;grid-template-columns:1fr 400px;gap:24px}
-.play{align-self:center}
+.play{align-self:start;min-width:0}
 .player{gap:12px;height:64px}
 #topPlayer{padding-bottom:12px}
 #bottomPlayer{padding-top:12px}
@@ -58,6 +58,11 @@ i{width:13px;height:13px;border-radius:50%;background:white}
 select{padding:10px 34px 10px 12px;width:100%;appearance:none;text-overflow:ellipsis;background:#403e3a;border:1px solid #575550;font-size:16px}
 .select{position:relative}
 .select:after{position:absolute;right:17px;top:16px;content:'';width:8px;height:8px;border:solid white;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.lesson{height:344px;flex:none;display:flex;flex-direction:column}
+.lesson [aria-live]{flex:1;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-gutter:stable}
+@media(max-height:870px),(max-width:900px){.lesson{height:302px}}
+@media(max-width:360px){.lesson{height:354px}}
+html{scrollbar-gutter:stable;overflow-anchor:none}
 #turn,.detail b{color:var(--blue)}
 #hints{font-size:12px;gap:6px;background:none;color:#e1dfdb;padding:4px 0}
 #hints:after{content:'';width:28px;height:16px;border-radius:12px;background:radial-gradient(circle at 8px,#eee 5px,transparent 6px),#777}
